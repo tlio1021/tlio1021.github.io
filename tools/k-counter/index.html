@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-Counter Free Sample - 6 Korea Daily Survival Cards</title>
+<meta name="description" content="Free 6-card sample of K-Counter: show-the-counter Korean cards for cafes, kiosks, clinics and pharmacies. Works offline.">
+<meta name="theme-color" content="#F7F3EA">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-Counter">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E23D28'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' font-family='Arial,Helvetica,sans-serif' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Nanum Gothic",Arial,sans-serif;
+  --kr:"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic","Nanum Gothic",sans-serif;
+  --bg:#F7F3EA; --bg2:#FFFFFF; --card:#FFFFFF; --ink:#16130E; --muted:#6A6356; --line:#E5DDCC;
+  --accent:#E23D28; --accent-t:rgba(226,61,40,.1); --green:#12835A; --green-t:rgba(18,131,90,.11);
+  --cafe:#B86207; --cafe-t:rgba(184,98,7,.11);
+  --kiosk:#1F55CF; --kiosk-t:rgba(31,85,207,.1);
+  --clinic:#0B8474; --clinic-t:rgba(11,132,116,.11);
+  --glass:rgba(247,243,234,.86);
+  --shadow:0 1px 2px rgba(30,20,5,.05),0 10px 26px rgba(30,20,5,.06);
+  --show-bg:#FFFFFF; --show-ink:#13100B; --show-muted:#6A6356; --show-tip:#F5F0E5; --show-line:#E2DAC8;
+}
+html[data-theme="dark"]{
+  --bg:#0B111C; --bg2:#111A2A; --card:#121C2D; --ink:#F1F4FA; --muted:#95A2B8; --line:#243149;
+  --accent:#FF6B55; --accent-t:rgba(255,107,85,.14); --green:#4FD1A5; --green-t:rgba(79,209,165,.13);
+  --cafe:#F2A541; --cafe-t:rgba(242,165,65,.14);
+  --kiosk:#7BA5FF; --kiosk-t:rgba(123,165,255,.14);
+  --clinic:#4FD1BE; --clinic-t:rgba(79,209,190,.14);
+  --glass:rgba(11,17,28,.86);
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 12px 28px rgba(0,0,0,.35);
+  --show-bg:#000000; --show-ink:#FFE45C; --show-muted:#CFC8B0; --show-tip:#141414; --show-line:#3A3A3A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:radial-gradient(900px 360px at 50% -140px,rgba(226,61,40,.09),transparent 70%),var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:calc(86px + env(safe-area-inset-bottom));}
+body.locked{overflow:hidden}
+button{font-family:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--kiosk);outline-offset:2px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--accent);color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center;flex:0 0 auto;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.name{font-weight:900;font-size:18px;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:800;margin-top:2px;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.offline{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-t);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.offline i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+.iconbtn:active{transform:scale(.96)}
+
+/* Layout */
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{padding:26px 2px 16px}
+.hero h1{font-size:clamp(30px,8.6vw,42px);line-height:1.07;letter-spacing:-.035em;margin:0 0 10px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);font-size:15px;max-width:34em;line-height:1.5}
+
+/* Search */
+.search{position:relative;margin:2px 0 10px}
+.search .sicon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:52px;padding:0 46px 0 42px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-family:inherit;outline:none;box-shadow:var(--shadow);appearance:none;-webkit-appearance:none}
+.search input:focus{border-color:var(--ink)}
+.search input::placeholder{color:var(--muted);opacity:.8}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:var(--muted);font-size:18px;display:none;cursor:pointer;border-radius:50%}
+.clear.show{display:block}
+
+/* Filter chips */
+.fchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
+.fchip .n{font-size:11px;color:var(--muted);font-weight:800}
+.fchip.active{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.fchip.active .n{color:var(--bg2);opacity:.7}
+.fchip .star{color:#E8A317}
+
+/* Decoder tool button */
+.tool{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1B49C4,#2E7CF6);box-shadow:0 8px 20px rgba(31,79,214,.26);margin:2px 4px 14px;width:calc(100% - 8px)}
+.tool .tic{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.tool b{display:block;font-size:15px;font-weight:900;letter-spacing:-.01em}
+.tool span.d{display:block;font-size:12px;opacity:.88;font-weight:600}
+.tool .go{margin-left:auto;font-size:20px;opacity:.9;padding-right:4px}
+.tool:active{transform:scale(.99)}
+
+.meta{font-size:12.5px;color:var(--muted);font-weight:700;margin:0 2px 12px;display:flex;justify-content:space-between;gap:10px}
+.meta .hint{font-weight:600;opacity:.85}
+
+/* Sections + cards */
+#list{display:grid;gap:14px}
+.sec{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:14px 2px 0}
+.sec:first-child{margin-top:0}
+.sec .sdot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:0 0 auto}
+.sec h2{font-size:16px;margin:0;font-weight:900;letter-spacing:-.01em}
+.sec .cnt{font-size:12px;color:var(--muted);font-weight:800}
+.sec .sline{flex:1;height:1px;background:var(--line)}
+@media(min-width:660px){#list{grid-template-columns:1fr 1fr;align-items:start}}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px 15px 14px 19px;box-shadow:var(--shadow);cursor:pointer;overflow:hidden;transition:transform .12s ease}
+.card:active{transform:scale(.992)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.card[data-cat="cafe"]{--c:var(--cafe);--ct:var(--cafe-t)}
+.card[data-cat="kiosk"]{--c:var(--kiosk);--ct:var(--kiosk-t)}
+.card[data-cat="clinic"]{--c:var(--clinic);--ct:var(--clinic-t)}
+.cpill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--c);background:var(--ct);padding:4px 9px;border-radius:999px;line-height:1.2}
+.pin{position:absolute;right:6px;top:6px;width:42px;height:42px;border-radius:50%;border:0;background:transparent;font-size:20px;color:var(--muted);cursor:pointer;display:grid;place-items:center;line-height:1;padding:0}
+.pin.on{color:#E8A317}
+.ct{margin:10px 32px 2px 0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+.ko{font-family:var(--kr);font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.28;margin:6px 0 3px;word-break:keep-all;overflow-wrap:anywhere}
+.rom{font-size:13.5px;color:var(--muted);font-weight:700;margin:0 0 2px;letter-spacing:.005em}
+.gloss{font-size:13px;color:var(--muted);margin:0;line-height:1.4}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.vchip{border:1px solid var(--line);background:transparent;color:var(--ink);font-size:12.5px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;line-height:1.15}
+.vchip.on{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+.tip{margin:12px 0;padding:9px 11px;border-radius:13px;background:var(--bg);font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.tiplbl{display:inline-block;font-size:9.5px;letter-spacing:.1em;font-weight:900;color:var(--c);background:var(--ct);padding:2px 6px;border-radius:6px;margin-right:5px;vertical-align:1px}
+.showbtn{width:100%;border:0;border-radius:13px;padding:11px;background:var(--ink);color:var(--bg2);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.showbtn .arr{font-size:15px}
+
+.empty{grid-column:1/-1;text-align:center;padding:38px 16px;color:var(--muted)}
+.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+.empty button{margin-top:12px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer}
+
+/* Upsell (sample only) */
+.upsell{position:relative;overflow:hidden;background:#17140F;color:#F7F3EA;border-radius:24px;padding:22px 20px;margin:26px 0 6px}
+.upsell::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(226,61,40,.6),transparent 70%);pointer-events:none}
+.uptag{display:inline-block;font-size:10.5px;letter-spacing:.13em;font-weight:900;color:#FFD86B;margin-bottom:8px}
+.upsell h2{margin:0 0 6px;font-size:24px;letter-spacing:-.025em;line-height:1.15}
+.upsell p{margin:0 0 12px;color:#CFC7B8;font-size:13.5px;position:relative;z-index:1}
+.upsell ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px;position:relative;z-index:1}
+.upsell li{font-size:13px;color:#E8E1D4;padding-left:20px;position:relative;line-height:1.45;word-break:keep-all}
+.upsell li::before{content:"\2713";position:absolute;left:0;color:#7CE0A5;font-weight:900}
+.upsell li b{color:#fff}
+.upprice{font-weight:900;font-size:17px;color:#fff !important}
+.uphow{font-size:13px;color:#CFC7B8}
+.uphow b{color:#fff}
+.upbtn{display:inline-block;margin-top:8px;background:#E23D28;color:#fff;font-weight:900;text-decoration:none;padding:13px 20px;border-radius:13px;position:relative;z-index:1}
+
+footer{margin:26px 2px 10px;color:var(--muted);font-size:11.5px;line-height:1.65}
+footer b{color:var(--ink)}
+
+/* Emergency bar */
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.ebar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 30px;gap:2px;align-items:stretch}
+.etel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);padding:5px 2px;border-radius:12px;min-height:46px}
+.etel b{font-size:16px;font-weight:900;letter-spacing:.01em;line-height:1.1}
+.etel small{font-size:9.5px;color:var(--muted);font-weight:800;line-height:1.15;margin-top:2px;text-align:center}
+.etel.em b{color:var(--accent)}
+.etel:active{background:var(--line)}
+.einfo{border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;border-radius:12px;display:grid;place-items:center;padding:0}
+
+/* Sheets */
+.sheetbg{position:fixed;inset:0;background:rgba(10,8,4,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.sheetbg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(100%,620px);z-index:70;background:var(--bg2);color:var(--ink);border-radius:24px 24px 0 0;max-height:88vh;display:flex;flex-direction:column;transform:translate(-50%,105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px rgba(0,0,0,.28);visibility:hidden}
+.sheet.open{transform:translate(-50%,0);visibility:visible}
+.sheeth{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.sheeth .stic{width:34px;height:34px;border-radius:10px;background:var(--kiosk-t);color:var(--kiosk);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.sheeth h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
+.sheeth .ssub{font-size:11.5px;color:var(--muted);font-weight:700}
+.sheeth .x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;flex:0 0 auto;display:grid;place-items:center;padding:0}
+.sheetb{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 18px calc(22px + env(safe-area-inset-bottom))}
+.dec{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
+.dec:last-child{border-bottom:0}
+.dectop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dec .k{font-family:var(--kr);font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.dec .e{font-size:12.5px;color:var(--muted);font-weight:700;text-align:right;line-height:1.3}
+.dec .r{font-size:11.5px;color:var(--muted);font-weight:600}
+.sheetnote{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:12px;color:var(--muted);line-height:1.5}
+.emx{padding:13px 0;border-bottom:1px solid var(--line)}
+.emx:last-of-type{border-bottom:0}
+.emx .num{font-size:22px;font-weight:900;color:var(--accent);letter-spacing:.01em;margin-right:8px}
+.emx .num.info{color:var(--kiosk)}
+.emx .ttl{font-size:14px;font-weight:800}
+.emx .dsc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.emwarn{margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--accent-t);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.5}
+
+/* Show mode */
+.show{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;background:var(--show-bg);color:var(--show-ink)}
+.show.open{display:flex}
+.showbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;flex:0 0 auto}
+.showcat{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1.5px solid currentColor;line-height:1;opacity:.95}
+.showcount{font-size:12px;font-weight:800;color:var(--show-muted);margin-left:2px}
+.showbar .sp{flex:1}
+.showbar .iconbtn{border-color:var(--show-line);background:transparent;color:var(--show-ink);width:42px;height:42px;border-radius:50%;font-size:17px}
+.showbody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:2px 18px 0;text-align:center;overflow:hidden}
+.showtitle{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--show-muted);margin:4px 0 4px}
+.kowrap{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.showko{display:inline-block;max-width:100%;font-family:var(--kr);font-weight:900;letter-spacing:-.03em;line-height:1.13;word-break:keep-all;overflow-wrap:normal;text-align:center}
+.showko.pop{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.showrom{font-size:clamp(15px,4.6vw,21px);font-weight:800;color:var(--show-muted);margin-top:8px;line-height:1.25}
+.showen{font-size:clamp(14px,4.2vw,19px);font-weight:700;margin-top:4px;color:var(--show-ink);opacity:.92;line-height:1.3}
+.showtip{font-size:12.5px;color:var(--show-muted);background:var(--show-tip);border-radius:12px;padding:9px 12px;margin:12px 0 6px;max-width:540px;line-height:1.45;text-align:left;flex:0 0 auto;word-break:keep-all}
+.showfoot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+.navbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--show-line);background:transparent;color:var(--show-ink);font-size:24px;cursor:pointer;flex:0 0 auto;display:grid;place-items:center;padding:0;line-height:1}
+.showchips{flex:1;display:flex;gap:7px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+.showchips::-webkit-scrollbar{display:none}
+.schip{flex:0 0 auto;border:1.5px solid var(--show-line);background:transparent;color:var(--show-ink);font-family:var(--kr);font-size:14.5px;font-weight:800;padding:11px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.schip.on{background:var(--show-ink);color:var(--show-bg);border-color:var(--show-ink)}
+.showhint{flex:1 1 auto;text-align:center;font-size:12.5px;font-weight:700;color:var(--show-muted);white-space:nowrap;padding:0 4px}
+@media(max-height:640px){.showtip{display:none}}
+@media(max-width:350px){.offline{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">K</div>
+    <div>
+      <div class="name">K-Counter</div>
+      <div class="sub">KOREA DAILY SURVIVAL CARDS</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="offline" title="No internet connection needed"><i></i>Offline</span>
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle dark high-contrast mode" title="Light / Dark contrast">◐</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero"><h1>6 free cards.<br>Get it done <em>in Korean.</em></h1>
+    <p>Try these 6 from the 36-card pack for caf&eacute;s, kiosks, clinics and pharmacies. Works with no data and no account.</p></section>
+
+  <div class="search">
+    <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>
+    <input type="text" id="q" inputmode="search" enterkeyhint="search" placeholder="Search: receipt, 영수증, fever" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search cards in English or Korean">
+    <button class="clear" id="qClear" aria-label="Clear search">✕</button>
+  </div>
+
+  <div class="fchips" id="fchips" role="tablist" aria-label="Filter cards"></div>
+
+  
+
+  <div class="meta"><span id="count">36 cards</span><span class="hint">Tap a card to show it full screen</span></div>
+
+  <main id="list"></main>
+
+  <section class="upsell" aria-label="Full pack">
+    <span class="uptag">FREE SAMPLE &middot; 6 OF 36 CARDS</span>
+    <h2>Unlock all 36 cards</h2>
+    <p>This sample has 2 cards per category. The full 36-card pack adds 30 more cards and the Kiosk Button Decoder.</p>
+    <ul>
+      <li><b>Caf&eacute; &amp; CVS - 12 cards</b>: bag, 1+1 deals, vibration bell, drink options, microwave, restroom code, Wi-Fi</li>
+      <li><b>Kiosk - 12 cards</b>: every button decoded, payment screen, IC chip reader, declined card, cancel, cash</li>
+      <li><b>Clinic &amp; Pharmacy - 12 cards</b>: headache, stomach, rash, cuts, prescription, how to take medicine, 24h pharmacy</li>
+      <li><b>Kiosk Button Decoder</b>: 21 Korean buttons in one quick table</li>
+      <li>Everything in this sample, plus 30 more cards - still 100% offline</li>
+    </ul>
+    <p class="upprice">$7 one-time - Gumroad / Ko-fi</p>
+    <p class="uphow">Search <b>"K-Counter: Korea Daily Survival Cards"</b> on Gumroad or Ko-fi.</p>
+    
+  </section>
+
+  <footer>
+  <b>K-Counter: Korea Daily Survival Cards</b> - v1.0 - &copy; 2026 Min.H. Made for phones: keeps working with no signal, no account and no ads.<br>
+  Everyday phrases, not medical, legal or insurance advice. In a life-threatening emergency call 119.
+</footer>
+</div>
+
+<!-- Emergency bar -->
+<nav class="ebar" aria-label="Emergency numbers">
+  <div class="ebar-in" id="ebarIn"></div>
+</nav>
+
+<!-- Sheets -->
+<div class="sheetbg" id="sheetbg"></div>
+
+<section class="sheet" id="decSheet" role="dialog" aria-modal="true" aria-labelledby="decTitle">
+  <div class="sheeth">
+    <div class="stic">🧾</div>
+    <div>
+      <h2 id="decTitle">Kiosk Button Decoder</h2>
+      <div class="ssub">21 Korean buttons, decoded</div>
+    </div>
+    <button class="x" data-close="decSheet" aria-label="Close decoder">✕</button>
+  </div>
+  <div class="sheetb" id="decBody"></div>
+</section>
+
+<section class="sheet" id="emSheet" role="dialog" aria-modal="true" aria-labelledby="emTitle">
+  <div class="sheeth">
+    <div class="stic" style="background:var(--accent-t);color:var(--accent)">☎</div>
+    <div>
+      <h2 id="emTitle">Emergency &amp; Helpline Numbers</h2>
+      <div class="ssub">Korea - tap a number to call</div>
+    </div>
+    <button class="x" data-close="emSheet" aria-label="Close emergency numbers">✕</button>
+  </div>
+  <div class="sheetb" id="emBody"></div>
+</section>
+
+<!-- Show mode -->
+<section class="show" id="show" role="dialog" aria-modal="true" aria-label="Show to staff">
+  <div class="showbar">
+    <span class="showcat" id="sCat">CAFÉ &amp; CVS</span>
+    <span class="showcount" id="sCount">1 / 36</span>
+    <span class="sp"></span>
+    <button class="iconbtn" id="sTheme" aria-label="Toggle light or dark contrast" title="Light / Dark contrast">◐</button>
+    <button class="iconbtn" id="sClose" aria-label="Close show mode" title="Close">✕</button>
+  </div>
+  <div class="showbody" id="sBody">
+    <div class="showtitle" id="sTitle">Eat In or To-Go</div>
+    <div class="kowrap" id="koWrap"><span class="showko" id="sKo">여기서 먹고 갈게요</span></div>
+    <div class="showrom" id="sRom"></div>
+    <div class="showen" id="sEn"></div>
+    <div class="showtip" id="sTip"></div>
+  </div>
+  <div class="showfoot">
+    <button class="navbtn" id="sPrev" aria-label="Previous card">‹</button>
+    <div class="showchips" id="sChips"></div>
+    <button class="navbtn" id="sNext" aria-label="Next card">›</button>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var CATS = {"cafe": {"en": "Café & CVS", "long": "Café & Convenience Store", "icon": "☕"}, "kiosk": {"en": "Kiosk", "long": "Kiosk Survival", "icon": "🧾"}, "clinic": {"en": "Clinic & Pharmacy", "long": "Clinic & Pharmacy", "icon": "🩺"}};
+  var CARDS = [{"id": "c01", "cat": "cafe", "title": "Eat In or To-Go", "variants": [{"label": "Eat in", "ko": "여기서 먹고 갈게요", "rom": "yeo-gi-seo meok-go gal-ge-yo", "en": "I'll eat here."}, {"label": "To-go", "ko": "포장해 주세요", "rom": "po-jang-hae ju-se-yo", "en": "To-go, please."}], "tip": "Say this before paying. At cafés and fast-food counters staff listen for 'po-jang' (to-go) and 'maejang' (eat in) - the English 'take-out' may not land."}, {"id": "c05", "cat": "cafe", "title": "Drink Customizing", "variants": [{"label": "Less sweet", "ko": "덜 달게 해 주세요", "rom": "deol dal-ge hae ju-se-yo", "en": "Less sweet, please."}, {"label": "No ice", "ko": "얼음 빼 주세요", "rom": "eo-reum ppae ju-se-yo", "en": "No ice, please."}, {"label": "Less ice", "ko": "얼음 적게 해 주세요", "rom": "eo-reum jeok-ge hae ju-se-yo", "en": "Less ice, please."}, {"label": "Extra shot", "ko": "샷 추가해 주세요", "rom": "syat chu-ga-hae ju-se-yo", "en": "Add an extra shot, please."}, {"label": "Decaf", "ko": "디카페인으로 해 주세요", "rom": "di-ka-pe-in-eu-ro hae ju-se-yo", "en": "Decaf, please."}], "tip": "Korean drinks are sweeter than you may expect. Say this at the counter when you order. Most cafés charge a small extra fee for an extra shot."}, {"id": "k01", "cat": "kiosk", "title": "Eat In or To-Go", "variants": [{"label": "매장 (Eat in)", "ko": "매장", "rom": "mae-jang", "en": "Here, in the store"}, {"label": "포장 (To-go)", "ko": "포장", "rom": "po-jang", "en": "Takeaway, packed"}], "tip": "This is the first screen on most kiosks. Tap 매장 to eat in the store, 포장 to take it with you. Some kiosks also show 배달 (delivery) - do not choose it."}, {"id": "k07", "cat": "kiosk", "title": "Foreign Card Didn't Work", "variants": [{"label": "Card declined", "ko": "해외 카드가 안 돼요. 도와주세요", "rom": "hae-oe ka-deu-ga an dwae-yo. do-wa-ju-se-yo", "en": "My foreign card isn't working. Please help."}, {"label": "Pay at counter?", "ko": "카운터에서 결제할 수 있어요?", "rom": "ka-un-teo-e-seo gyeol-je-hal su i-sseo-yo?", "en": "Can I pay at the counter?"}], "tip": "Many kiosks reject foreign cards. Show this card at the counter - staff can usually charge the same card on the counter register, or tell you if cash is needed."}, {"id": "m01", "cat": "clinic", "title": "First Visit, No Insurance", "variants": [{"label": "New patient", "ko": "초진이에요. 건강보험이 없어요", "rom": "cho-jin-i-e-yo. geon-gang-bo-heom-i eop-seo-yo", "en": "This is my first visit. I don't have Korean health insurance."}], "tip": "Hand over your passport at reception. Without Korean insurance you pay the full fee (외국인 비보험) - often around 30,000 to 80,000 won for a simple clinic visit. Most clinics accept cards."}, {"id": "m04", "cat": "clinic", "title": "Cold & Fever", "variants": [{"label": "Cold + fever", "ko": "감기가 걸린 것 같고 열도 나요", "rom": "gam-gi-ga geol-lin geot gat-go yeol-do na-yo", "en": "I think I have a cold and a fever."}, {"label": "Since yesterday", "ko": "어제부터 아팠어요", "rom": "eo-je-bu-teo a-pat-seo-yo", "en": "I've been sick since yesterday."}, {"label": "For 3 days", "ko": "3일째 아파요", "rom": "sa-mil-jjae a-pa-yo", "en": "I've been sick for three days."}], "tip": "The doctor will ask how long (며칠 됐어요?) and your temperature. Show the first card, then the time card. High fever over 39°C, trouble breathing, or illness lasting 3 days or more - go to a clinic, not just a pharmacy."}];
+  var DECODER = [];
+  var EMERGENCY = [{"num": "119", "short": "Fire / Ambulance", "en": "Fire and ambulance (emergency dispatch)", "detail": "Life-threatening emergency, fire, accident, ambulance. Free to call."}, {"num": "112", "short": "Police", "en": "Police (emergency dispatch)", "detail": "Crime, theft, assault, threat, lost in danger - police emergency line."}, {"num": "1330", "short": "Travel 24h", "en": "Korea Travel Hotline - travel info and phone interpretation", "detail": "24h in Korean, English, Japanese, Chinese (other languages 08:00-19:00). Travel info and phone interpretation for non-emergency situations. It does not dispatch police or an ambulance."}, {"num": "1339", "short": "Health 24h", "en": "KDCA Health Hotline - disease and health information", "detail": "24h, 365 days, free in Korea. Disease and health information, travel vaccines, infectious disease consultation. Foreign-language help via 3-way interpretation with 1330 or 1345. Not an ambulance dispatch number."}];
+  var IS_SAMPLE = true;
+  var CAT_ORDER = ["cafe","kiosk","clinic"];
+  var byId = {};
+  CARDS.forEach(function(c){ byId[c.id] = c; });
+
+  function lsGet(k, d){ try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+  function lsSet(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(ch){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]; }); }
+
+  var state = {
+    filter: "all",
+    q: "",
+    pins: [],
+    active: {},
+    theme: "light",
+    queue: [],
+    si: 0,
+    showOpen: false
+  };
+  try {
+    var savedPins = JSON.parse(lsGet("kcounter.pins.v1", "[]"));
+    if (Array.isArray(savedPins)) state.pins = savedPins.filter(function(id){ return byId[id]; });
+  } catch(e){ state.pins = []; }
+  var savedActive = null;
+  try { savedActive = JSON.parse(lsGet("kcounter.active.v1", "{}")); } catch(e){ savedActive = {}; }
+  if (savedActive && typeof savedActive === "object") state.active = savedActive;
+  state.theme = lsGet("kcounter.theme.v1", "light") === "dark" ? "dark" : "light";
+
+  function applyTheme(){
+    document.documentElement.setAttribute("data-theme", state.theme);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", state.theme === "dark" ? "#0B111C" : "#F7F3EA");
+  }
+  function toggleTheme(){
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    lsSet("kcounter.theme.v1", state.theme);
+    applyTheme();
+  }
+  applyTheme();
+
+  function isPinned(id){ return state.pins.indexOf(id) !== -1; }
+  function savePins(){ lsSet("kcounter.pins.v1", JSON.stringify(state.pins)); }
+  function activeIdx(c){ var i = state.active[c.id]; return (typeof i === "number" && c.variants[i]) ? i : 0; }
+  function setActive(c, i){ state.active[c.id] = i; lsSet("kcounter.active.v1", JSON.stringify(state.active)); }
+
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g," ").trim(); }
+  function matchesQuery(c, q){
+    if (!q) return true;
+    var hay = [c.title, c.tip, CATS[c.cat].en, CATS[c.cat].long];
+    c.variants.forEach(function(v){ hay.push(v.ko, v.rom, v.en, v.label); });
+    return norm(hay.join(" ")).indexOf(q) !== -1;
+  }
+  function visibleCards(){
+    var q = norm(state.q);
+    return CARDS.filter(function(c){
+      if (state.filter === "pinned") { if (!isPinned(c.id)) return false; }
+      else if (state.filter !== "all") { if (c.cat !== state.filter) return false; }
+      return matchesQuery(c, q);
+    });
+  }
+
+  // ---------- Filter chips ----------
+  var fchips = document.getElementById("fchips");
+  function renderFilters(){
+    var pinCount = state.pins.length;
+    var items = [
+      {k:"all", icon:"", label:"All", n:CARDS.length},
+      {k:"cafe", icon:"☕", label:"Café & CVS", n:CARDS.filter(function(c){return c.cat==="cafe";}).length},
+      {k:"kiosk", icon:"🧾", label:"Kiosk", n:CARDS.filter(function(c){return c.cat==="kiosk";}).length},
+      {k:"clinic", icon:"🩺", label:"Clinic & Pharmacy", n:CARDS.filter(function(c){return c.cat==="clinic";}).length},
+      {k:"pinned", icon:"★", label:"Pinned", n:pinCount}
+    ];
+    var html = items.map(function(it){
+      return '<button class="fchip' + (state.filter === it.k ? ' active' : '') + (it.k === 'pinned' ? ' pinned-chip' : '') + '" data-filter="' + it.k + '" role="tab" aria-selected="' + (state.filter === it.k) + '">' +
+        (it.icon ? '<span class="' + (it.k === 'pinned' ? 'star' : '') + '">' + it.icon + '</span>' : '') +
+        esc(it.label) + ' <span class="n">' + it.n + '</span></button>';
+    }).join("");
+    fchips.innerHTML = html;
+  }
+
+  // ---------- Card node ----------
+  function cardHTML(c){
+    var cat = CATS[c.cat];
+    var ai = activeIdx(c);
+    var v = c.variants[ai];
+    var pinned = isPinned(c.id);
+    var chips = "";
+    if (c.variants.length > 1) {
+      chips = '<div class="vchips" role="group" aria-label="Options">' + c.variants.map(function(x, i){
+        return '<button class="vchip' + (i === ai ? ' on' : '') + '" data-chip="' + c.id + '" data-i="' + i + '" aria-pressed="' + (i === ai) + '">' + esc(x.label) + '</button>';
+      }).join("") + '</div>';
+    }
+    return '<article class="card" data-cat="' + c.cat + '" data-id="' + c.id + '" tabindex="0" role="button" aria-label="Show to staff: ' + esc(c.title) + '">' +
+      '<span class="cpill">' + cat.icon + ' ' + esc(cat.en) + '</span>' +
+      '<button class="pin' + (pinned ? ' on' : '') + '" data-pin="' + c.id + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(c.title) + '" aria-pressed="' + pinned + '">' + (pinned ? '★' : '☆') + '</button>' +
+      '<h3 class="ct">' + esc(c.title) + '</h3>' +
+      '<p class="ko" lang="ko">' + esc(v.ko) + '</p>' +
+      '<p class="rom">' + esc(v.rom) + '</p>' +
+      '<p class="gloss">' + esc(v.en) + '</p>' +
+      chips +
+      '<div class="tip"><span class="tiplbl">TIP</span>' + esc(c.tip) + '</div>' +
+      '<button class="showbtn" data-show="' + c.id + '"><span class="arr">⤢</span> Show to staff</button>' +
+    '</article>';
+  }
+
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+
+  function renderList(){
+    var vis = visibleCards();
+    var q = norm(state.q);
+    var html = "";
+    if (!vis.length) {
+      if (state.filter === "pinned" && !state.pins.length) {
+        html = '<div class="empty"><b>No pinned cards yet</b>Tap the ☆ on any card to keep it here - your pins stay on this phone.<br><button data-clearfilter="1">Show all cards</button></div>';
+      } else {
+        html = '<div class="empty"><b>No cards match "' + esc(state.q) + '"</b>Try a simpler word, like "water", "card" or "약".<br><button data-clearfilter="1">Clear search</button></div>';
+      }
+    } else if (!q) {
+      var groups = (state.filter === "all" || state.filter === "pinned") ? CAT_ORDER : [state.filter];
+      groups.forEach(function(catKey){
+        var items = vis.filter(function(c){ return c.cat === catKey; });
+        if (!items.length) return;
+        var cat = CATS[catKey];
+        var col = "var(--" + catKey + ")";
+        html += '<div class="sec" style="--c:' + col + '"><span class="sdot"></span><h2>' + cat.icon + ' ' + esc(cat.long) + '</h2><span class="cnt">' + items.length + '</span><span class="sline"></span></div>';
+        items.forEach(function(c){ html += cardHTML(c); });
+      });
+    } else {
+      vis.forEach(function(c){ html += cardHTML(c); });
+    }
+    listEl.innerHTML = html;
+    var total = CARDS.length;
+    if (q) countEl.textContent = vis.length + (vis.length === 1 ? " result" : " results") + " of " + total;
+    else if (state.filter === "all") countEl.textContent = IS_SAMPLE ? "6 free cards" : total + " cards - all offline";
+    else if (state.filter === "pinned") countEl.textContent = vis.length + " pinned";
+    else countEl.textContent = vis.length + " cards in " + CATS[state.filter].en;
+    renderFilters();
+    var hint = document.querySelector(".meta .hint");
+    if (hint) hint.style.visibility = vis.length ? "visible" : "hidden";
+  }
+
+  // ---------- List interactions ----------
+  fchips.addEventListener("click", function(e){
+    var b = e.target.closest("[data-filter]");
+    if (!b) return;
+    state.filter = b.getAttribute("data-filter");
+    renderList();
+  });
+  listEl.addEventListener("click", function(e){
+    var pinBtn = e.target.closest("[data-pin]");
+    if (pinBtn) { e.stopPropagation(); togglePin(pinBtn.getAttribute("data-pin")); return; }
+    var chip = e.target.closest("[data-chip]");
+    if (chip) { e.stopPropagation(); onChip(chip.getAttribute("data-chip"), parseInt(chip.getAttribute("data-i"), 10)); return; }
+    var showBtn = e.target.closest("[data-show]");
+    if (showBtn) { e.stopPropagation(); openShow(showBtn.getAttribute("data-show")); return; }
+    if (e.target.closest("[data-clearfilter]")) {
+      state.q = ""; state.filter = "all"; document.getElementById("q").value = ""; document.getElementById("qClear").classList.remove("show"); renderList(); return;
+    }
+    var card = e.target.closest(".card");
+    if (card) openShow(card.getAttribute("data-id"));
+  });
+  listEl.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("button")) return;
+    var card = e.target.closest(".card");
+    if (card) { e.preventDefault(); openShow(card.getAttribute("data-id")); }
+  });
+
+  function togglePin(id){
+    var i = state.pins.indexOf(id);
+    if (i === -1) state.pins.push(id); else state.pins.splice(i, 1);
+    savePins();
+    if (state.filter === "pinned") { renderList(); return; }
+    var btn = listEl.querySelector('[data-pin="' + id + '"]');
+    if (btn) {
+      var on = isPinned(id);
+      btn.classList.toggle("on", on);
+      btn.textContent = on ? "★" : "☆";
+      btn.setAttribute("aria-pressed", on);
+      btn.setAttribute("aria-label", (on ? "Unpin " : "Pin ") + byId[id].title);
+    }
+    renderFilters();
+  }
+  function onChip(id, idx){
+    var c = byId[id];
+    if (!c.variants[idx]) return;
+    setActive(c, idx);
+    var old = listEl.querySelector('.card[data-id="' + id + '"]');
+    if (old) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = cardHTML(c);
+      old.replaceWith(tmp.firstChild);
+    }
+  }
+
+  // ---------- Search ----------
+  var qInput = document.getElementById("q");
+  var qClear = document.getElementById("qClear");
+  qInput.addEventListener("input", function(){
+    state.q = qInput.value;
+    qClear.classList.toggle("show", qInput.value.length > 0);
+    renderList();
+  });
+  qClear.addEventListener("click", function(){
+    qInput.value = ""; state.q = ""; qClear.classList.remove("show"); renderList(); qInput.focus();
+  });
+
+  // ---------- Show mode ----------
+  var showEl = document.getElementById("show");
+  var sCat = document.getElementById("sCat"), sCount = document.getElementById("sCount"),
+      sTitle = document.getElementById("sTitle"), sKo = document.getElementById("sKo"),
+      sRom = document.getElementById("sRom"), sEn = document.getElementById("sEn"),
+      sTip = document.getElementById("sTip"), sChips = document.getElementById("sChips"),
+      koWrap = document.getElementById("koWrap");
+
+  function openShow(id){
+    state.queue = visibleCards().map(function(c){ return c.id; });
+    state.si = state.queue.indexOf(id);
+    if (state.si < 0) { state.queue = [id]; state.si = 0; }
+    state.showOpen = true;
+    document.body.classList.add("locked");
+    showEl.classList.add("open");
+    renderShow();
+  }
+  function closeShow(){
+    state.showOpen = false;
+    showEl.classList.remove("open");
+    document.body.classList.remove("locked");
+  }
+  function navShow(d){
+    if (!state.queue.length) return;
+    state.si = (state.si + d + state.queue.length) % state.queue.length;
+    renderShow(1);
+  }
+  function renderShow(dir){
+    var c = byId[state.queue[state.si]];
+    if (!c) return;
+    var cat = CATS[c.cat];
+    var ai = activeIdx(c);
+    var v = c.variants[ai];
+    sCat.textContent = cat.icon + " " + cat.en;
+    sCount.textContent = (state.si + 1) + " / " + state.queue.length;
+    sTitle.textContent = c.title;
+    sKo.setAttribute("lang", "ko");
+    sKo.textContent = v.ko;
+    sRom.textContent = v.rom;
+    sEn.textContent = v.en;
+    sTip.textContent = "Tip: " + c.tip;
+    sTip.style.display = "";
+    if (c.variants.length > 1) {
+      sChips.style.display = "flex";
+      sChips.innerHTML = c.variants.map(function(x, i){
+        return '<button class="schip' + (i === ai ? ' on' : '') + '" data-schip="' + i + '">' + esc(x.label) + '</button>';
+      }).join("");
+      var on = sChips.querySelector(".schip.on");
+      if (on && on.scrollIntoView) { try { on.scrollIntoView({block:"nearest", inline:"center"}); } catch(e){} }
+    } else {
+      sChips.style.display = "flex";
+      sChips.innerHTML = '<span class="showhint">Swipe left or right for more cards</span>';
+    }
+    sKo.classList.remove("pop");
+    void sKo.offsetWidth;
+    sKo.classList.add("pop");
+    requestAnimationFrame(function(){ requestAnimationFrame(fitKo); });
+  }
+  function fitKo(){
+    if (!state.showOpen) return;
+    var maxW = koWrap.clientWidth, maxH = koWrap.clientHeight;
+    if (!maxW || !maxH) return;
+    var lo = 18, hi = Math.min(260, Math.max(60, Math.sqrt(maxW * maxH) * 0.55));
+    for (var i = 0; i < 16; i++) {
+      var mid = (lo + hi) / 2;
+      sKo.style.fontSize = mid + "px";
+      if (sKo.scrollWidth <= maxW + 1 && sKo.scrollHeight <= maxH + 1) lo = mid; else hi = mid;
+    }
+    sKo.style.fontSize = Math.floor(lo) + "px";
+  }
+  document.getElementById("sClose").addEventListener("click", closeShow);
+  document.getElementById("sTheme").addEventListener("click", toggleTheme);
+  document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+  document.getElementById("sPrev").addEventListener("click", function(){ navShow(-1); });
+  document.getElementById("sNext").addEventListener("click", function(){ navShow(1); });
+  sChips.addEventListener("click", function(e){
+    var b = e.target.closest("[data-schip]");
+    if (!b) return;
+    var c = byId[state.queue[state.si]];
+    var i = parseInt(b.getAttribute("data-schip"), 10);
+    setActive(c, i);
+    renderShow();
+    var old = listEl.querySelector('.card[data-id="' + c.id + '"]');
+    if (old) { var tmp = document.createElement("div"); tmp.innerHTML = cardHTML(c); old.replaceWith(tmp.firstChild); }
+  });
+  window.addEventListener("resize", function(){ if (state.showOpen) requestAnimationFrame(fitKo); });
+  window.addEventListener("orientationchange", function(){ setTimeout(function(){ if (state.showOpen) fitKo(); }, 250); });
+
+  // swipe in show mode
+  var tx = 0, ty = 0;
+  document.getElementById("sBody").addEventListener("touchstart", function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive:true});
+  document.getElementById("sBody").addEventListener("touchend", function(e){
+    if (!e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) navShow(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  // ---------- Sheets ----------
+  var sheetbg = document.getElementById("sheetbg");
+  function openSheet(id){
+    document.getElementById(id).classList.add("open");
+    sheetbg.classList.add("open");
+    document.body.classList.add("locked");
+  }
+  function closeSheets(){
+    ["decSheet","emSheet"].forEach(function(id){ document.getElementById(id).classList.remove("open"); });
+    sheetbg.classList.remove("open");
+    if (!state.showOpen) document.body.classList.remove("locked");
+  }
+  sheetbg.addEventListener("click", closeSheets);
+  document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeSheets); });
+  var decTool = document.getElementById("decTool");
+  if (decTool) decTool.addEventListener("click", function(){ if (DECODER.length) openSheet("decSheet"); });
+  document.querySelector(".ebar").addEventListener("click", function(e){
+    if (e.target.closest("#einfoBtn")) openSheet("emSheet");
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      if (state.showOpen) closeShow();
+      else closeSheets();
+      return;
+    }
+    if (state.showOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      navShow(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+
+  // ---------- Static blocks ----------
+  function renderEmergencyBar(){
+    document.getElementById("ebarIn").innerHTML = EMERGENCY.map(function(x){
+      var em = (x.num === "119" || x.num === "112");
+      return '<a class="etel' + (em ? ' em' : '') + '" href="tel:' + x.num + '" aria-label="Call ' + x.num + ' ' + esc(x.en) + '"><b>' + x.num + '</b><small>' + esc(x.short) + '</small></a>';
+    }).join("") + '<button class="einfo" id="einfoBtn" aria-label="About these numbers">ⓘ</button>';
+  }
+  function renderDecoder(){
+    var body = document.getElementById("decBody");
+    if (!body) return;
+    body.innerHTML = DECODER.map(function(r){
+      return '<div class="dec"><div class="dectop"><span class="k" lang="ko">' + esc(r[0]) + '</span><span class="e">' + esc(r[2]) + '</span></div><span class="r">' + esc(r[1]) + '</span></div>';
+    }).join("") + '<p class="sheetnote">Tap a phrase card with this wording in the list to see it full screen. On most kiosks the bottom-right button moves you forward and 취소 or 처음으로 takes you back.</p>';
+  }
+  function renderEmergencySheet(){
+    var body = document.getElementById("emBody");
+    body.innerHTML = EMERGENCY.map(function(x){
+      var em = (x.num === "119" || x.num === "112");
+      return '<div class="emx"><div><span class="num' + (em ? '' : ' info') + '">' + x.num + '</span><span class="ttl">' + esc(x.en) + '</span></div><div class="dsc">' + esc(x.detail) + '</div></div>';
+    }).join("") + '<div class="emwarn">Life-threatening emergency? Call <b>119</b> first. 1330 and 1339 give information and interpretation - they do not send the police or an ambulance.</div>';
+  }
+
+  // ---------- Init ----------
+  renderEmergencyBar();
+  renderDecoder();
+  renderEmergencySheet();
+  renderList();
+})();
+</script>
+</body>
+</html>
