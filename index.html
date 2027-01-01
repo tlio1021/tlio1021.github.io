@@ -283,6 +283,28 @@ h1,h2,h3,p{margin:0}
   .book-info h3{font-size:1.2rem}
 }
 
+/* ---------- book trailer modal (Humans Welcome to Observe) ---------- */
+.pill-trailer{border-color:var(--gold-2); background:var(--gold-soft); color:var(--gold); font-family:inherit; font-weight:800; cursor:pointer; gap:.42em}
+.pill-trailer:hover{border-color:var(--gold); color:var(--gold); background:var(--gold-soft); transform:translateY(-1px)}
+.pill-trailer svg{width:.72em; height:.72em; flex:none; fill:currentColor}
+
+.trailer-modal{position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); isolation:isolate}
+.trailer-modal[hidden]{display:none}
+.trailer-backdrop{position:absolute; inset:0; z-index:0; background:rgba(6,10,8,.86); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); touch-action:none}
+.trailer-dialog{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:10px; max-width:100%; max-height:100%; animation:trailer-in .22s ease both}
+@keyframes trailer-in{from{opacity:0; transform:scale(.97)} to{opacity:1; transform:none}}
+.trailer-bar{display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; color:var(--cream)}
+.trailer-bar > p{display:flex; flex-direction:column; gap:1px; min-width:0}
+.trailer-kicker{font-size:.62rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--gold-3)}
+.trailer-name{font-family:var(--serif); font-size:1rem; font-weight:600; line-height:1.22}
+.trailer-close{flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; border:1px solid rgba(251,247,236,.32); background:rgba(251,247,236,.08); color:var(--cream); font-family:inherit; font-size:1.3rem; line-height:1; cursor:pointer; transition:background .15s, border-color .15s}
+.trailer-close:hover{background:rgba(251,247,236,.2); border-color:rgba(251,247,236,.62)}
+/* 9:16 portrait player: limited by 78% of the viewport height so it never overflows 390×844 or 1280×800 */
+.trailer-frame{height:min(78vh, calc((100vw - 24px) * 16 / 9)); aspect-ratio:9/16; max-width:100%; border-radius:20px; overflow:hidden; background:#000; border:1px solid rgba(251,247,236,.16); box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@supports (height: 100dvh){ .trailer-frame{height:min(78dvh, calc((100vw - 24px) * 16 / 9))} }
+.trailer-video{display:block; width:100%; height:100%; object-fit:contain; background:#000}
+body.trailer-open{overflow:hidden}
+
 /* ---------- apps ---------- */
 .apps-grid{display:grid; gap:20px; grid-template-columns:1fr}
 @media (min-width:760px){.apps-grid{grid-template-columns:1fr 1fr; gap:24px}}
@@ -513,6 +535,8 @@ h1,h2,h3,p{margin:0}
             <div class="book-links">
               <a class="pill-link" href="https://www.amazon.com/dp/B0HTT3MCJZ" data-url="https://www.amazon.com/dp/B0HTT3MCJZ" target="_blank" rel="noopener noreferrer">Kindle <span aria-hidden="true">↗</span></a>
               <a class="pill-link" href="https://www.amazon.com/dp/B0HXZ63JGZ" data-url="https://www.amazon.com/dp/B0HXZ63JGZ" target="_blank" rel="noopener noreferrer">Paperback <span aria-hidden="true">↗</span></a>
+              <!-- Book trailer (23s, 720×1280, with sound). The href is the MP4 so it still works without JS; with JS it opens the centred modal below. -->
+              <a class="pill-link pill-trailer" href="assets/trailer-humans-observe-v1.mp4" data-trailer-open aria-haspopup="dialog" aria-controls="trailerModal"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.2 1.5v9a.5.5 0 0 0 .76.43l7.5-4.5a.5.5 0 0 0 0-.86l-7.5-4.5a.5.5 0 0 0-.76.43z"/></svg>Watch 23s Trailer</a>
             </div>
           </div>
         </article>
@@ -719,6 +743,27 @@ h1,h2,h3,p{margin:0}
   </div>
 </footer>
 
+<!-- ============ TRAILER MODAL · Humans Welcome to Observe ============ -->
+<div class="trailer-modal" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerModalTitle" hidden>
+  <div class="trailer-backdrop" data-trailer-close></div>
+  <div class="trailer-dialog">
+    <div class="trailer-bar">
+      <p>
+        <span class="trailer-kicker">Book trailer · 23s · Sound on</span>
+        <span class="trailer-name" id="trailerModalTitle">Humans Welcome to Observe</span>
+      </p>
+      <button type="button" class="trailer-close" data-trailer-close aria-label="Close trailer">×</button>
+    </div>
+    <div class="trailer-frame">
+      <!-- preload="none": the 7.7 MB MP4 is not fetched until the visitor opens the trailer and presses play. -->
+      <video id="trailerVideo" class="trailer-video" controls playsinline preload="none" poster="assets/trailer-humans-observe-poster.jpg" width="720" height="1280">
+        <source src="assets/trailer-humans-observe-v1.mp4" type="video/mp4">
+        Your browser can’t play this video. <a href="assets/trailer-humans-observe-v1.mp4">Download the 23-second trailer (MP4, 7.7 MB)</a>.
+      </video>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -774,7 +819,54 @@ h1,h2,h3,p{margin:0}
     else if (mqReduce && mqReduce.addListener) mqReduce.addListener(applySource);
   }
 
-  /* 3) Subtle reveal on scroll. Without JS (no .js class) everything stays visible. */
+  /* 3) Book trailer modal (Humans Welcome to Observe). The trigger is a plain link to the MP4,
+        so it still plays without JS. With JS it opens a centred dialog: the video is preload="none"
+        until opened, closes on the × button, a backdrop click or Escape, pauses on close and
+        returns focus to the trigger. */
+  var trailerModal = document.getElementById('trailerModal');
+  var trailerVideo = document.getElementById('trailerVideo');
+  var trailerOpeners = document.querySelectorAll('[data-trailer-open]');
+  if (trailerModal && trailerVideo && trailerOpeners.length) {
+    var trailerReturnFocus = null;
+    var openTrailer = function (e) {
+      if (e) e.preventDefault();
+      trailerReturnFocus = document.activeElement;
+      var gap = window.innerWidth - document.documentElement.clientWidth;
+      if (gap > 0) document.body.style.paddingRight = gap + 'px';
+      trailerModal.hidden = false;
+      document.body.classList.add('trailer-open');
+      var closeBtn = trailerModal.querySelector('.trailer-close');
+      if (closeBtn) closeBtn.focus();
+      if (trailerVideo.readyState === 0 && typeof trailerVideo.load === 'function') trailerVideo.load();
+      var pr = trailerVideo.play();
+      if (pr && typeof pr.catch === 'function') pr.catch(function () { /* blocked: the controls stay usable */ });
+    };
+    var closeTrailer = function () {
+      if (trailerModal.hidden) return;
+      try { trailerVideo.pause(); } catch (err) {}
+      trailerModal.hidden = true;
+      document.body.classList.remove('trailer-open');
+      document.body.style.paddingRight = '';
+      if (trailerReturnFocus && typeof trailerReturnFocus.focus === 'function') trailerReturnFocus.focus();
+    };
+    for (var k = 0; k < trailerOpeners.length; k++) trailerOpeners[k].addEventListener('click', openTrailer);
+    trailerModal.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-trailer-close]')) closeTrailer();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (trailerModal.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeTrailer(); return; }
+      if (e.key === 'Tab') {
+        var f = trailerModal.querySelectorAll('button, [href], video, [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* 4) Subtle reveal on scroll. Without JS (no .js class) everything stays visible. */
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     for (var i = 0; i < items.length; i++) items[i].classList.add('in');
