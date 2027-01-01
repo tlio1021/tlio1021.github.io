@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>K-Counter Free Sample - 6 Korea Daily Survival Cards</title>
-<meta name="description" content="Free 6-card sample of K-Counter: show-the-counter Korean cards for cafes, kiosks, clinics and pharmacies. Works offline.">
+<title>K-Counter Free Sample - 7 Korea Daily Survival Cards (6 + 1 bonus)</title>
+<meta name="description" content="Free 7-card sample of K-Counter: show-the-counter Korean cards for cafes, kiosks, clinics and pharmacies, including the v1.1 bonus card. Works offline.">
 <meta name="theme-color" content="#F7F3EA">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -108,6 +108,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .card[data-cat="kiosk"]{--c:var(--kiosk);--ct:var(--kiosk-t)}
 .card[data-cat="clinic"]{--c:var(--clinic);--ct:var(--clinic-t)}
 .cpill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--c);background:var(--ct);padding:4px 9px;border-radius:999px;line-height:1.2}
+.crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-right:36px}
+.bpil{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.08em;color:#7A4E00;background:linear-gradient(135deg,#FFE39A,#FFC94A);padding:4px 8px;border-radius:999px;line-height:1.2;box-shadow:inset 0 0 0 1px rgba(122,78,0,.2);white-space:nowrap}
+html[data-theme="dark"] .bpil{color:#2A1C00;background:linear-gradient(135deg,#FFD86B,#F2A541)}
 .pin{position:absolute;right:6px;top:6px;width:42px;height:42px;border-radius:50%;border:0;background:transparent;font-size:20px;color:var(--muted);cursor:pointer;display:grid;place-items:center;line-height:1;padding:0}
 .pin.on{color:#E8A317}
 .ct{margin:10px 32px 2px 0;font-size:19px;font-weight:900;letter-spacing:-.015em;line-height:1.2}
@@ -188,6 +191,7 @@ footer b{color:var(--ink)}
 .show.open{display:flex}
 .showbar{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;flex:0 0 auto}
 .showcat{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1.5px solid currentColor;line-height:1;opacity:.95}
+.showbonus{font-size:10.5px;font-weight:900;letter-spacing:.08em;padding:6px 9px;border-radius:999px;line-height:1;background:#FFD86B;color:#2A1C00;white-space:nowrap}
 .showcount{font-size:12px;font-weight:800;color:var(--show-muted);margin-left:2px}
 .showbar .sp{flex:1}
 .showbar .iconbtn{border-color:var(--show-line);background:transparent;color:var(--show-ink);width:42px;height:42px;border-radius:50%;font-size:17px}
@@ -228,8 +232,8 @@ footer b{color:var(--ink)}
 </header>
 
 <div class="wrap">
-  <section class="hero"><h1>6 free cards.<br>Get it done <em>in Korean.</em></h1>
-    <p>Try these 6 from the 36-card pack for caf&eacute;s, kiosks, clinics and pharmacies. Works with no data and no account.</p></section>
+  <section class="hero"><h1>7 free cards.<br>Get it done <em>in Korean.</em></h1>
+    <p>6 cards from the 36-card pack plus the new v1.1 bonus card, for caf&eacute;s, kiosks, clinics and pharmacies. Works with no data and no account.</p></section>
 
   <div class="search">
     <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>
@@ -241,27 +245,28 @@ footer b{color:var(--ink)}
 
   
 
-  <div class="meta"><span id="count">36 cards</span><span class="hint">Tap a card to show it full screen</span></div>
+  <div class="meta"><span id="count">37 cards (36 + 1 bonus)</span><span class="hint">Tap a card to show it full screen</span></div>
 
   <main id="list"></main>
 
   <section class="upsell" aria-label="Full pack">
-    <span class="uptag">FREE SAMPLE &middot; 6 OF 36 CARDS</span>
-    <h2>Unlock all 36 cards</h2>
-    <p>This sample has 2 cards per category. The full 36-card pack adds 30 more cards and the Kiosk Button Decoder.</p>
+    <span class="uptag">FREE SAMPLE &middot; v1.1 &middot; 7 OF 37 CARDS (6 + 1 BONUS)</span>
+    <h2>Unlock all 37 cards</h2>
+    <p>This sample has 2 cards per category plus the v1.1 bonus card. The full 37-card pack adds 30 more cards and the Kiosk Button Decoder.</p>
     <ul>
-      <li><b>Caf&eacute; &amp; CVS - 12 cards</b>: bag, 1+1 deals, vibration bell, drink options, microwave, restroom code, Wi-Fi</li>
+      <li><b>New in v1.1 - bonus card</b>: &ldquo;한국 사람 기준으로요?&rdquo; (By Korean standards?) - already in this free sample</li>
+      <li><b>Caf&eacute; &amp; CVS - 13 cards</b>: bag, 1+1 deals, vibration bell, drink options, microwave, restroom code, Wi-Fi + the bonus card</li>
       <li><b>Kiosk - 12 cards</b>: every button decoded, payment screen, IC chip reader, declined card, cancel, cash</li>
       <li><b>Clinic &amp; Pharmacy - 12 cards</b>: headache, stomach, rash, cuts, prescription, how to take medicine, 24h pharmacy</li>
       <li><b>Kiosk Button Decoder</b>: 21 Korean buttons in one quick table</li>
       <li>Everything in this sample, plus 30 more cards - still 100% offline</li>
     </ul>
     <p class="upprice">$5+ (Pay what you want &middot; min $5)</p>
-    <div class="upbtns"><a class="upbtn" href="https://tlio.gumroad.com/l/k-counter-korea-survival-cards" target="_blank" rel="noopener">Get the full 36-card pack on Gumroad</a><a class="upbtn alt" href="https://ko-fi.com/s/304f9945b8" target="_blank" rel="noopener">Buy on Ko-fi</a></div>
+    <div class="upbtns"><a class="upbtn" href="https://tlio.gumroad.com/l/k-counter-korea-survival-cards" target="_blank" rel="noopener">Get the full 37-card pack on Gumroad</a><a class="upbtn alt" href="https://ko-fi.com/s/304f9945b8" target="_blank" rel="noopener">Buy on Ko-fi</a></div>
   </section>
 
   <footer>
-  <b>K-Counter: Korea Daily Survival Cards</b> - v1.0 - &copy; 2026 Min.H. Made for phones: keeps working with no signal, no account and no ads.<br>
+  <b>K-Counter: Korea Daily Survival Cards</b> - v1.1 - &copy; 2026-2027 Min.H. Made for phones: keeps working with no signal, no account and no ads.<br>
   Everyday phrases, not medical, legal or insurance advice. In a life-threatening emergency call 119.
 </footer>
 </div>
@@ -302,7 +307,8 @@ footer b{color:var(--ink)}
 <section class="show" id="show" role="dialog" aria-modal="true" aria-label="Show to staff">
   <div class="showbar">
     <span class="showcat" id="sCat">CAFÉ &amp; CVS</span>
-    <span class="showcount" id="sCount">1 / 36</span>
+    <span class="showbonus" id="sBonus" hidden>★ BONUS</span>
+    <span class="showcount" id="sCount">1 / 37</span>
     <span class="sp"></span>
     <button class="iconbtn" id="sTheme" aria-label="Toggle light or dark contrast" title="Light / Dark contrast">◐</button>
     <button class="iconbtn" id="sClose" aria-label="Close show mode" title="Close">✕</button>
@@ -325,7 +331,7 @@ footer b{color:var(--ink)}
 (function(){
   "use strict";
   var CATS = {"cafe": {"en": "Café & CVS", "long": "Café & Convenience Store", "icon": "☕"}, "kiosk": {"en": "Kiosk", "long": "Kiosk Survival", "icon": "🧾"}, "clinic": {"en": "Clinic & Pharmacy", "long": "Clinic & Pharmacy", "icon": "🩺"}};
-  var CARDS = [{"id": "c01", "cat": "cafe", "title": "Eat In or To-Go", "variants": [{"label": "Eat in", "ko": "여기서 먹고 갈게요", "rom": "yeo-gi-seo meok-go gal-ge-yo", "en": "I'll eat here."}, {"label": "To-go", "ko": "포장해 주세요", "rom": "po-jang-hae ju-se-yo", "en": "To-go, please."}], "tip": "Say this before paying. At cafés and fast-food counters staff listen for 'po-jang' (to-go) and 'maejang' (eat in) - the English 'take-out' may not land."}, {"id": "c05", "cat": "cafe", "title": "Drink Customizing", "variants": [{"label": "Less sweet", "ko": "덜 달게 해 주세요", "rom": "deol dal-ge hae ju-se-yo", "en": "Less sweet, please."}, {"label": "No ice", "ko": "얼음 빼 주세요", "rom": "eo-reum ppae ju-se-yo", "en": "No ice, please."}, {"label": "Less ice", "ko": "얼음 적게 해 주세요", "rom": "eo-reum jeok-ge hae ju-se-yo", "en": "Less ice, please."}, {"label": "Extra shot", "ko": "샷 추가해 주세요", "rom": "syat chu-ga-hae ju-se-yo", "en": "Add an extra shot, please."}, {"label": "Decaf", "ko": "디카페인으로 해 주세요", "rom": "di-ka-pe-in-eu-ro hae ju-se-yo", "en": "Decaf, please."}], "tip": "Korean drinks are sweeter than you may expect. Say this at the counter when you order. Most cafés charge a small extra fee for an extra shot."}, {"id": "k01", "cat": "kiosk", "title": "Eat In or To-Go", "variants": [{"label": "매장 (Eat in)", "ko": "매장", "rom": "mae-jang", "en": "Here, in the store"}, {"label": "포장 (To-go)", "ko": "포장", "rom": "po-jang", "en": "Takeaway, packed"}], "tip": "This is the first screen on most kiosks. Tap 매장 to eat in the store, 포장 to take it with you. Some kiosks also show 배달 (delivery) - do not choose it."}, {"id": "k07", "cat": "kiosk", "title": "Foreign Card Didn't Work", "variants": [{"label": "Card declined", "ko": "해외 카드가 안 돼요. 도와주세요", "rom": "hae-oe ka-deu-ga an dwae-yo. do-wa-ju-se-yo", "en": "My foreign card isn't working. Please help."}, {"label": "Pay at counter?", "ko": "카운터에서 결제할 수 있어요?", "rom": "ka-un-teo-e-seo gyeol-je-hal su i-sseo-yo?", "en": "Can I pay at the counter?"}], "tip": "Many kiosks reject foreign cards. Show this card at the counter - staff can usually charge the same card on the counter register, or tell you if cash is needed."}, {"id": "m01", "cat": "clinic", "title": "First Visit, No Insurance", "variants": [{"label": "New patient", "ko": "초진이에요. 건강보험이 없어요", "rom": "cho-jin-i-e-yo. geon-gang-bo-heom-i eop-seo-yo", "en": "This is my first visit. I don't have Korean health insurance."}], "tip": "Hand over your passport at reception. Without Korean insurance you pay the full fee (외국인 비보험) - often around 30,000 to 80,000 won for a simple clinic visit. Most clinics accept cards."}, {"id": "m04", "cat": "clinic", "title": "Cold & Fever", "variants": [{"label": "Cold + fever", "ko": "감기가 걸린 것 같고 열도 나요", "rom": "gam-gi-ga geol-lin geot gat-go yeol-do na-yo", "en": "I think I have a cold and a fever."}, {"label": "Since yesterday", "ko": "어제부터 아팠어요", "rom": "eo-je-bu-teo a-pat-seo-yo", "en": "I've been sick since yesterday."}, {"label": "For 3 days", "ko": "3일째 아파요", "rom": "sa-mil-jjae a-pa-yo", "en": "I've been sick for three days."}], "tip": "The doctor will ask how long (며칠 됐어요?) and your temperature. Show the first card, then the time card. High fever over 39°C, trouble breathing, or illness lasting 3 days or more - go to a clinic, not just a pharmacy."}];
+  var CARDS = [{"id": "c01", "cat": "cafe", "title": "Eat In or To-Go", "variants": [{"label": "Eat in", "ko": "여기서 먹고 갈게요", "rom": "yeo-gi-seo meok-go gal-ge-yo", "en": "I'll eat here."}, {"label": "To-go", "ko": "포장해 주세요", "rom": "po-jang-hae ju-se-yo", "en": "To-go, please."}], "tip": "Say this before paying. At cafés and fast-food counters staff listen for 'po-jang' (to-go) and 'maejang' (eat in) - the English 'take-out' may not land."}, {"id": "c05", "cat": "cafe", "title": "Drink Customizing", "variants": [{"label": "Less sweet", "ko": "덜 달게 해 주세요", "rom": "deol dal-ge hae ju-se-yo", "en": "Less sweet, please."}, {"label": "No ice", "ko": "얼음 빼 주세요", "rom": "eo-reum ppae ju-se-yo", "en": "No ice, please."}, {"label": "Less ice", "ko": "얼음 적게 해 주세요", "rom": "eo-reum jeok-ge hae ju-se-yo", "en": "Less ice, please."}, {"label": "Extra shot", "ko": "샷 추가해 주세요", "rom": "syat chu-ga-hae ju-se-yo", "en": "Add an extra shot, please."}, {"label": "Decaf", "ko": "디카페인으로 해 주세요", "rom": "di-ka-pe-in-eu-ro hae ju-se-yo", "en": "Decaf, please."}], "tip": "Korean drinks are sweeter than you may expect. Say this at the counter when you order. Most cafés charge a small extra fee for an extra shot."}, {"id": "c13", "cat": "cafe", "title": "When It's \"Not Spicy\"", "bonus": true, "variants": [{"label": "By Korean standards?", "ko": "한국 사람 기준으로요?", "rom": "Han-guk sa-ram gi-jun-eu-ro-yo?", "en": "By Korean standards?"}], "tip": "In Korea, \"not spicy\" can still mean medium-hot for visitors. Show this card with a smile before ordering!"}, {"id": "k01", "cat": "kiosk", "title": "Eat In or To-Go", "variants": [{"label": "매장 (Eat in)", "ko": "매장", "rom": "mae-jang", "en": "Here, in the store"}, {"label": "포장 (To-go)", "ko": "포장", "rom": "po-jang", "en": "Takeaway, packed"}], "tip": "This is the first screen on most kiosks. Tap 매장 to eat in the store, 포장 to take it with you. Some kiosks also show 배달 (delivery) - do not choose it."}, {"id": "k07", "cat": "kiosk", "title": "Foreign Card Didn't Work", "variants": [{"label": "Card declined", "ko": "해외 카드가 안 돼요. 도와주세요", "rom": "hae-oe ka-deu-ga an dwae-yo. do-wa-ju-se-yo", "en": "My foreign card isn't working. Please help."}, {"label": "Pay at counter?", "ko": "카운터에서 결제할 수 있어요?", "rom": "ka-un-teo-e-seo gyeol-je-hal su i-sseo-yo?", "en": "Can I pay at the counter?"}], "tip": "Many kiosks reject foreign cards. Show this card at the counter - staff can usually charge the same card on the counter register, or tell you if cash is needed."}, {"id": "m01", "cat": "clinic", "title": "First Visit, No Insurance", "variants": [{"label": "New patient", "ko": "초진이에요. 건강보험이 없어요", "rom": "cho-jin-i-e-yo. geon-gang-bo-heom-i eop-seo-yo", "en": "This is my first visit. I don't have Korean health insurance."}], "tip": "Hand over your passport at reception. Without Korean insurance you pay the full fee (외국인 비보험) - often around 30,000 to 80,000 won for a simple clinic visit. Most clinics accept cards."}, {"id": "m04", "cat": "clinic", "title": "Cold & Fever", "variants": [{"label": "Cold + fever", "ko": "감기가 걸린 것 같고 열도 나요", "rom": "gam-gi-ga geol-lin geot gat-go yeol-do na-yo", "en": "I think I have a cold and a fever."}, {"label": "Since yesterday", "ko": "어제부터 아팠어요", "rom": "eo-je-bu-teo a-pat-seo-yo", "en": "I've been sick since yesterday."}, {"label": "For 3 days", "ko": "3일째 아파요", "rom": "sa-mil-jjae a-pa-yo", "en": "I've been sick for three days."}], "tip": "The doctor will ask how long (며칠 됐어요?) and your temperature. Show the first card, then the time card. High fever over 39°C, trouble breathing, or illness lasting 3 days or more - go to a clinic, not just a pharmacy."}];
   var DECODER = [];
   var EMERGENCY = [{"num": "119", "short": "Fire / Ambulance", "en": "Fire and ambulance (emergency dispatch)", "detail": "Life-threatening emergency, fire, accident, ambulance. Free to call."}, {"num": "112", "short": "Police", "en": "Police (emergency dispatch)", "detail": "Crime, theft, assault, threat, lost in danger - police emergency line."}, {"num": "1330", "short": "Travel 24h", "en": "Korea Travel Hotline - travel info and phone interpretation", "detail": "24h in Korean, English, Japanese, Chinese (other languages 08:00-19:00). Travel info and phone interpretation for non-emergency situations. It does not dispatch police or an ambulance."}, {"num": "1339", "short": "Health 24h", "en": "KDCA Health Hotline - disease and health information", "detail": "24h, 365 days, free in Korea. Disease and health information, travel vaccines, infectious disease consultation. Foreign-language help via 3-way interpretation with 1330 or 1345. Not an ambulance dispatch number."}];
   var IS_SAMPLE = true;
@@ -421,7 +427,7 @@ footer b{color:var(--ink)}
       }).join("") + '</div>';
     }
     return '<article class="card" data-cat="' + c.cat + '" data-id="' + c.id + '" tabindex="0" role="button" aria-label="Show to staff: ' + esc(c.title) + '">' +
-      '<span class="cpill">' + cat.icon + ' ' + esc(cat.en) + '</span>' +
+      '<div class="crow"><span class="cpill">' + cat.icon + ' ' + esc(cat.en) + '</span>' + (c.bonus ? '<span class="bpil">★ BONUS</span>' : '') + '</div>' +
       '<button class="pin' + (pinned ? ' on' : '') + '" data-pin="' + c.id + '" aria-label="' + (pinned ? 'Unpin ' : 'Pin ') + esc(c.title) + '" aria-pressed="' + pinned + '">' + (pinned ? '★' : '☆') + '</button>' +
       '<h3 class="ct">' + esc(c.title) + '</h3>' +
       '<p class="ko" lang="ko">' + esc(v.ko) + '</p>' +
@@ -461,8 +467,11 @@ footer b{color:var(--ink)}
     }
     listEl.innerHTML = html;
     var total = CARDS.length;
+    var bonusN = CARDS.filter(function(c){ return c.bonus; }).length;
+    var baseN = total - bonusN;
+    var bonusTxt = bonusN ? " (" + baseN + " + " + bonusN + " bonus)" : "";
     if (q) countEl.textContent = vis.length + (vis.length === 1 ? " result" : " results") + " of " + total;
-    else if (state.filter === "all") countEl.textContent = IS_SAMPLE ? "6 free cards" : total + " cards - all offline";
+    else if (state.filter === "all") countEl.textContent = IS_SAMPLE ? total + " free cards" + bonusTxt : total + " cards" + bonusTxt + " - all offline";
     else if (state.filter === "pinned") countEl.textContent = vis.length + " pinned";
     else countEl.textContent = vis.length + " cards in " + CATS[state.filter].en;
     renderFilters();
@@ -538,7 +547,7 @@ footer b{color:var(--ink)}
 
   // ---------- Show mode ----------
   var showEl = document.getElementById("show");
-  var sCat = document.getElementById("sCat"), sCount = document.getElementById("sCount"),
+  var sCat = document.getElementById("sCat"), sBonus = document.getElementById("sBonus"), sCount = document.getElementById("sCount"),
       sTitle = document.getElementById("sTitle"), sKo = document.getElementById("sKo"),
       sRom = document.getElementById("sRom"), sEn = document.getElementById("sEn"),
       sTip = document.getElementById("sTip"), sChips = document.getElementById("sChips"),
@@ -570,6 +579,7 @@ footer b{color:var(--ink)}
     var ai = activeIdx(c);
     var v = c.variants[ai];
     sCat.textContent = cat.icon + " " + cat.en;
+    sBonus.hidden = !c.bonus;
     sCount.textContent = (state.si + 1) + " / " + state.queue.length;
     sTitle.textContent = c.title;
     sKo.setAttribute("lang", "ko");
